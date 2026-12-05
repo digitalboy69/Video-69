@@ -15,10 +15,11 @@
 var q = new URLSearchParams(location.search), bg = q.get('bg') || 'sunrise';
 var st = V69.stage({ ratio: q.get('r') === '9:16' ? '9:16' : '16:9', bg: bg });
 V69.decor(st, bg);
-var tall = st.H > st.W, hh = tall ? 800 : 780;
+var tall = st.H > st.W, hh = tall ? 800 : 780, W = st.W;
+var X1 = tall ? 300 : 620, X2 = tall ? 780 : 1300, dx = tall ? 70 : 380;
 var boy = V69.boy(), girl = V69.girl();
-st.place(boy, { x: tall ? 300 : 620, h: hh });
-st.place(girl, { x: tall ? 780 : 1300, h: hh, flip: true });
+st.place(boy, { x: X1, h: hh });
+st.place(girl, { x: X2, h: hh, flip: true });
 
 var hint = document.createElement('div');
 hint.textContent = 'Click to play (R = replay)';
@@ -34,13 +35,17 @@ async function play() {
   await Promise.all([boy.enter('left'), girl.enter('right')]);
   boy.pose('hello').mood('happy'); girl.pose('hello').mood('happy');
   await V69.line(st, boy, 'Namaste doston! Welcome to Video 69.');
-  boy.pose('stand'); girl.pose('wave').look(-0.8, 0);
-  await V69.line(st, girl, 'Aaj hum kuch bahut mazedaar seekhenge!');
-  girl.look(0, 0).pose('stand'); boy.mood('surprised').look(0.8, -0.2);
-  await V69.line(st, boy, 'Sach mein? Bataiye, bataiye!');
-  boy.mood('happy').pose('cheer'); girl.mood('happy').pose('cheer');
-  await boy.hop();
-  await V69.line(st, girl, 'Chaliye shuru karte hain!');
+  boy.pose('stand'); girl.pose('stand');
+  V69.caption(st, 'Pehle walk karte hain...');
+  await Promise.all([boy.walkTo(X1 - dx), girl.walkTo(X2 + dx)]);
+  V69.caption(st, 'Ab daudte hain!');
+  await Promise.all([boy.runTo(W / 2 - 160), girl.runTo(W / 2 + 160)]);
+  await Promise.all([boy.jump(), girl.jump(230)]);
+  boy.pose('cheer').mood('happy'); girl.pose('cheer').mood('happy');
+  await V69.line(st, girl, 'Yeh toh bahut mazaa aaya!');
+  boy.pose('stand'); girl.pose('stand');
+  await Promise.all([boy.walkTo(X1), girl.walkTo(X2)]);
+  await V69.line(st, boy, 'Chaliye, ab asli video shuru karte hain!');
   V69.caption(st, '');
   running = false;
 }

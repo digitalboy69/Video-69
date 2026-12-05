@@ -43,7 +43,7 @@ You are working on **Video-69**. File types here: .md x8, .py x2. This file tell
 |---|---|---|
 | a video scene, background, caption | `assets/demo.html`, `assets/stage.js` | `V69.stage`, `V69.decor`, `V69.caption`, `V69.line` |
 | how a character looks (skin, clothes, hair, face) | `assets/characters.js` | `LOOK`, `svg`, `eye`, `arm` |
-| character moves, mood, lip-sync, blink | `assets/characters.js` | `POSES`, `MOODS`, `vis`, `mouthD`, `tick` |
+| character moves, mood, lip-sync, blink, walk / run / jump | `assets/characters.js` | `POSES`, `MOODS`, `vis`, `mouth`, `walkTo`, `jump`, `tick` |
 
 ## 3. Commands
 | What | Command |
@@ -75,6 +75,7 @@ You are working on **Video-69**. File types here: .md x8, .py x2. This file tell
 ## 7. State and changelog (newest last; keep it to ~25 lines, merge old ones)
 - Video-69 brain installed.
 - 2026-12-05: added `assets/` (stage.js, characters.js, demo.html): reusable animated Indian boy + girl for HTML videos.
+- 2026-12-05: characters v2: more detailed faces, clothes and hair; walkTo / runTo / jump with squash, lean, dust and shadow; demo.html shows them.
 
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START -->
