@@ -106,6 +106,7 @@ window.V69 = window.V69 || {};
   }
   function vis(ch) {
     var v = { a: 0.95, e: 0.6, i: 0.4, o: 0.8, u: 0.55 };
+    if (!ch) return 0.04;
     ch = ch.toLowerCase();
     if (v[ch] != null) return v[ch];
     if (/\s|[.,!?]/.test(ch)) return 0.04;
@@ -163,11 +164,11 @@ window.V69 = window.V69 || {};
       var k, j, rate = { open: 26, tilt: 6, wide: 12, L: 7, R: 7 }, v = baseOpen, bl = 1, nod = 0, emT = 0;
       var mir = el.style.scale.charAt(0) === '-' ? -1 : 1, kk = parseFloat(el.style.height) / 640 || 1;
       if (speak) {
-        var i = Math.floor((now - speak.t0) / 1000 * speak.cps);
+        var i = Math.max(0, Math.floor((now - speak.t0) / 1000 * speak.cps));
         if (i >= speak.text.length) { var r = speak.res; speak = null; r(); }
         else { v = Math.max(baseOpen, vis(speak.text.charAt(i))); nod = Math.sin(t * 7) * 1.6; if (v > 0.85) emT = -3; }
       }
-      tgt.open = v; em += (emT - em) * (1 - Math.exp(-dt * 12));
+      tgt.open = v >= 0 ? v : 0; em += (emT - em) * (1 - Math.exp(-dt * 12));
       if (mv) {
         var left = parseFloat(el.style.left), step = mv.speed * dt;
         ld = mv.dir;
