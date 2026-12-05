@@ -8,3 +8,6 @@ Rule: add/rename/move/delete a file => update this file in the same change. Do n
 - `README.md` — title only (Video-69); no project description yet
 - `docs/AI_START_HERE.md` — short start-here note for AI sessions on Video-69
 - `docs/PLAN_TEMPLATE.md` — template for work plans (copy to docs/<NAME>_PLAN.md)
+- `assets/stage.js` — video canvas (16:9 or 9:16), backgrounds, captions, helpers (V69.stage/decor/caption/line)
+- `assets/characters.js` — animated SVG Indian boy and girl (V69.boy, V69.girl): pose, mood, look, say (lip-sync), blink, idle
+- `assets/demo.html` — starter video page; copy it to begin every new video

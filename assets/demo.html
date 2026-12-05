@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video 69 - starter video</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}</style>
+</head>
+<body>
+<!-- START EVERY VIDEO FROM THIS FILE: copy it, then edit only the script at the bottom.
+     ?r=9:16 = shorts/reels size, ?bg=night or festival = other backgrounds. Click to play, press R to replay. -->
+<script src="stage.js"></script>
+<script src="characters.js"></script>
+<script>
+var q = new URLSearchParams(location.search), bg = q.get('bg') || 'sunrise';
+var st = V69.stage({ ratio: q.get('r') === '9:16' ? '9:16' : '16:9', bg: bg });
+V69.decor(st, bg);
+var tall = st.H > st.W, hh = tall ? 800 : 780;
+var boy = V69.boy(), girl = V69.girl();
+st.place(boy, { x: tall ? 300 : 620, h: hh });
+st.place(girl, { x: tall ? 780 : 1300, h: hh, flip: true });
+
+var hint = document.createElement('div');
+hint.textContent = 'Click to play (R = replay)';
+hint.style.cssText = 'position:absolute;left:0;right:0;top:45%;text-align:center;color:#fff;font:700 48px system-ui,sans-serif;z-index:60;text-shadow:0 4px 16px #000';
+st.appendChild(hint);
+
+var running = false;
+async function play() {
+  if (running) return;
+  running = true; hint.remove();
+  V69.caption(st, '');
+  boy.pose('stand').mood('neutral').look(0, 0); girl.pose('stand').mood('neutral').look(0, 0);
+  await Promise.all([boy.enter('left'), girl.enter('right')]);
+  boy.pose('hello').mood('happy'); girl.pose('hello').mood('happy');
+  await V69.line(st, boy, 'Namaste doston! Welcome to Video 69.');
+  boy.pose('stand'); girl.pose('wave').look(-0.8, 0);
+  await V69.line(st, girl, 'Aaj hum kuch bahut mazedaar seekhenge!');
+  girl.look(0, 0).pose('stand'); boy.mood('surprised').look(0.8, -0.2);
+  await V69.line(st, boy, 'Sach mein? Bataiye, bataiye!');
+  boy.mood('happy').pose('cheer'); girl.mood('happy').pose('cheer');
+  await boy.hop();
+  await V69.line(st, girl, 'Chaliye shuru karte hain!');
+  V69.caption(st, '');
+  running = false;
+}
+addEventListener('click', play);
+addEventListener('keydown', function (e) { if (e.key === 'r' || e.key === 'R') play(); });
+</script>
+</body>
+</html>

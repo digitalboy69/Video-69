@@ -3,9 +3,9 @@
 You are working on **Video-69**. File types here: .md x8, .py x2. This file tells you where things are and how work is done here, so you do not have to explore. **Every token and every minute counts.**
 
 ## Project in 10 lines  (FILL THIS IN - the single most valuable section)
-- What it is, who uses it, who owns it:
-- Main folders and what lives in each:
-- How to run it / build it / test it (exact commands):
+- What it is, who uses it, who owns it: Video-69 makes videos entirely as HTML files (no editor); owner digitalboy69. Every video reuses the same Indian boy and girl from `assets/`.
+- Main folders and what lives in each: `assets/` (stage.js = canvas/backgrounds/captions, characters.js = boy + girl, demo.html = starter video), `docs/`, `brain/` (AI tooling).
+- How to run it / build it / test it (exact commands): no build. Open `assets/demo.html` in a browser (`?r=9:16` for shorts, `?bg=night` or `?bg=festival`).
 - How it is deployed (and what must never be pushed):
 - The 3 things that surprise newcomers:
 
@@ -32,13 +32,18 @@ You are working on **Video-69**. File types here: .md x8, .py x2. This file tell
 9. Whenever you add/rename/move/delete a file or add a feature, update `STRUCTURE.md` in the same change (`diff` lists new files not yet described; the pre-commit hook enforces it).
 10. Something cost you time? `learn "..." --ref file`. Work unfinished? `handoff "state"`. Done? one changelog line in section 7 + `check`.
 
-## 1. Architecture in 10 lines  (FILL IN)
--
+## 1. Architecture in 10 lines
+- Plain HTML + vanilla JS, no build, no dependencies, works from file://.
+- `stage.js` makes a fixed 1920x1080 (or 1080x1920) canvas that scales to the window; `V69.decor` adds backgrounds; `V69.caption` / `V69.line` add subtitles.
+- `characters.js` draws each character as one SVG and animates it every frame: spring-smoothed pose and mood, blinking, idle breathing, lip-sync from text.
+- A video = a copy of `assets/demo.html` with its script edited: a list of `await V69.line(...)` / `pose` / `mood` calls.
 
 ## 2. Router - "if the request is about X, go to Y"  (FILL IN, one row per feature/area)
 | The request is about | Start in (files) | Symbols to search |
 |---|---|---|
-| example: login / sessions | `src/auth/session.ts` | `createSession`, `refreshToken` |
+| a video scene, background, caption | `assets/demo.html`, `assets/stage.js` | `V69.stage`, `V69.decor`, `V69.caption`, `V69.line` |
+| how a character looks (skin, clothes, hair, face) | `assets/characters.js` | `LOOK`, `svg`, `eye`, `arm` |
+| character moves, mood, lip-sync, blink | `assets/characters.js` | `POSES`, `MOODS`, `vis`, `mouthD`, `tick` |
 
 ## 3. Commands
 | What | Command |
@@ -69,6 +74,7 @@ You are working on **Video-69**. File types here: .md x8, .py x2. This file tell
 
 ## 7. State and changelog (newest last; keep it to ~25 lines, merge old ones)
 - Video-69 brain installed.
+- 2026-12-05: added `assets/` (stage.js, characters.js, demo.html): reusable animated Indian boy + girl for HTML videos.
 
 ## 8. Auto-generated map (do not edit)
 <!-- AUTO:START -->
